@@ -1,0 +1,372 @@
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { font-family: Arial, sans-serif; line-height: 1.6; color: #333; }
+
+.container { max-width: 1200px; margin: auto; padding: 20px; }
+
+/* Navbar */
+.navbar {
+    background: #000;
+    color: #fff;
+    padding: 15px 0;
+    position: sticky;
+    top: 0;
+     z-index: 10; 
+}
+
+.navbar .container {
+    display: flex;
+    justify-content: center; /* Center the menu */
+    align-items: center; /* Needed for positioning the logo */
+    position: relative;
+}
+
+.navbar .menu {
+    display: flex;
+    gap: 90px; /* Space between menu links */
+}
+
+.navbar .menu a {
+    color: #fff;
+    text-decoration: none;
+    font-weight: 500;
+    padding: 5px 0; /* Optional: vertical padding for better click area */
+}
+
+
+.navbar .logo {
+    position: absolute; /* Position logo independently */
+    left: 0;           /* Align to right */
+    font-size: 24px;
+    font-weight: bold;
+}
+.right-actions {
+  position: absolute;
+ text-align: left;
+  right: -0px;           /* Align to right */
+  display: flex;
+  gap: 15px;
+}
+
+.search-input {
+  padding: 8px 12px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  font-size: 14px;
+  outline: none;
+  gap: 5px;
+  
+}
+
+.search-input:focus {
+  border-color: #6c63ff;
+}
+
+.dropdown {
+  padding: 8px 12px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  font-size: 14px;
+  cursor: pointer;
+  background: #fff;
+}
+
+body {
+  cursor: none; /* hide native cursor */
+}
+
+/* Outer circle */
+#cursor {
+  position: fixed;
+  width: 40px;
+  height: 40px;
+  border: 2px solid white;
+  border-radius: 50%;
+  pointer-events: none;
+  transform: translate(-50%, -50%);
+  transition: transform 0.15s ease-out, border-color 0.15s ease-out;
+  background: transparent;
+  mix-blend-mode: difference; /* makes it visible on light/dark bg */
+  z-index: 10000;
+}
+#cursor-inner {
+  position: fixed;
+  width: 8px;
+  height: 8px;
+  background: white;
+  border-radius: 50%;
+  pointer-events: none;
+  transform: translate(-50%, -50%);
+  transition: left 0.08s linear, top 0.08s linear;
+  mix-blend-mode: difference;
+  z-index: 10001;
+}
+.hero {
+  /* Set background image */
+  background-image: url('http://www.pixelstalk.net/wp-content/uploads/2016/06/Abstract-HD-Black-And-Red-Wallpapers.jpg'); /* replace with your actual path */
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+
+  width: 100%;
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero .container {
+  position: relative;
+  z-index: 2;
+  width: 80%;
+  max-width: 1200px;    
+  transform: translateY(10px);           /* optional: horizontal padding */
+}
+
+
+
+
+.hero h1 {
+  font-size: 9rem;
+  font-weight: 900;
+  line-height: 1.1;
+  text-transform: uppercase;
+  color: white;
+  margin: 0;
+text-align: left;
+  position: absolute;
+   top: -270px;
+}
+
+.hero h2 {
+  position: absolute;
+  top: -130px;
+  right: -60px;      /* use right instead of left *//* reset old left */
+  transform: none;  /* remove centering transform */
+
+  font-size: 11rem;
+  font-weight: 800;
+  line-height: 1.1;
+  margin: 0;
+  text-transform: uppercase;
+  color: white;
+  z-index: 3;
+}
+
+.hero h6 {
+      position: absolute;
+  color: rgb(222, 200, 200);
+    font-size: 1.5rem;
+ text-align: left;
+  top: -300px;
+  left: 15px;
+}
+/* Paragraph */
+.hero p {
+     position: absolute;
+  font-size: 1.5rem;
+  color: rgba(255,255,255,0.85);
+  max-width: 700px;
+  text-align: left;
+  top: -250%;
+}
+
+/* Button */
+.hero .btn {
+     position: absolute;
+  display: inline-block;
+  padding: 15px 40px;
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: #000;
+  background: #fff;
+  border-radius: 50px;
+  text-decoration: none;
+  transition: all 0.3s ease;
+  top: 100%;
+}
+
+.hero .btn:hover {
+  background: #ff0000;
+  color: #fff;
+  transform: translateY(-3px);
+}
+
+/* Responsive */
+/* =========================
+   RESPONSIVE FIX (NO DESKTOP CHANGES)
+   ========================= */
+
+/* Tablets */
+@media (max-width: 1024px) {
+  .hero h1 {
+    font-size: 5rem;
+    top: -180px;
+  }
+
+  .hero h2 {
+    font-size: 6rem;
+    top: -90px;
+    right: 0;
+  }
+
+  .hero h6 {
+    top: -220px;
+    font-size: 1.2rem;
+  }
+
+  .hero p {
+    font-size: 1.2rem;
+    top: -180%;
+  }
+
+  .hero .btn {
+    top: 80%;
+  }
+}
+
+/* Mobile */
+@media (max-width: 768px) {
+  .hero .container {
+    width: 90%;
+  }
+
+  .hero h1,
+  .hero h2,
+  .hero h6,
+  .hero p,
+  .hero .btn {
+    position: relative;   /* reset absolute ONLY on mobile */
+    top: auto;
+    right: auto;
+    left: auto;
+    transform: none;
+    text-align: center;
+  }
+
+  .hero h6 {
+    font-size: 1rem;
+    margin-bottom: 10px;
+  }
+
+  .hero h1 {
+    font-size: 3rem;
+    margin-bottom: 10px;
+  }
+
+  .hero h2 {
+    font-size: 3.5rem;
+    margin-bottom: 20px;
+  }
+
+  .hero p {
+    font-size: 1rem;
+    margin-bottom: 25px;
+  }
+
+  .hero .btn {
+    font-size: 1rem;
+    padding: 12px 28px;
+  }
+}
+
+.services {
+  position: relative;
+  padding: 120px 0;
+  background-image: url('https://tse2.mm.bing.net/th/id/OIP.2-4hIKltN-AKQwMcB1-DWAHaEK?pid=Api&P=0&h=180');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  overflow: hidden;
+}
+
+/* Dark overlay for contrast */
+.services::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.65);
+  z-index: 1;
+}
+
+/* Content above overlay */
+.services .container {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+}
+
+/* Heading */
+.services h2 {
+  font-size: 4rem;
+  font-weight: 800;
+  color: #fff;
+  margin-bottom: 60px;
+  text-transform: uppercase;
+}
+.services p {
+  font-size: 1rem;
+  font-weight: 800;
+  color: #fff;
+  margin-bottom: 60px;
+  text-transform: uppercase;
+}
+
+/* Cards layout */
+.services .cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 40px;
+}
+
+/* Individual card */
+.services .card {
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255,255,255,0.15);
+  padding: 40px 30px;
+  border-radius: 20px;
+  color: #fff;
+  backdrop-filter: blur(10px);
+  transition: transform 0.3s ease, background 0.3s ease;
+}
+
+.services .card:hover {
+  transform: translateY(-10px);
+  background: rgba(255, 255, 255, 0.15);
+}
+
+.services .card h3 {
+  font-size: 1.8rem;
+  margin-bottom: 15px;
+}
+
+.services .card p {
+  font-size: 1.1rem;
+  color: rgba(255,255,255,0.85);
+}
+
+/* Responsive */
+@media (max-width: 1024px) {
+  .services .cards {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 768px) {
+  .services {
+    padding: 80px 0;
+  }
+
+  .services h2 {
+    font-size: 2.5rem;
+  }
+
+  .services .cards {
+    grid-template-columns: 1fr;
+  }
+}
+
+
+
+
